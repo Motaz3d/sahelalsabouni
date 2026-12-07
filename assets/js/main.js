@@ -124,20 +124,28 @@
   var triggers = Array.prototype.slice.call(document.querySelectorAll("a[data-lightbox]"));
   if (!triggers.length) return;
 
+  var isRTL = String(document.documentElement.getAttribute("dir") || "").toLowerCase() === "rtl";
+  var labels = isRTL
+    ? { viewer: "عارض الصور", close: "إغلاق", prev: "السابق", next: "التالي" }
+    : { viewer: "Image viewer", close: "Close", prev: "Previous", next: "Next" };
+
   var lightbox = document.createElement("div");
   lightbox.className = "lightbox";
   lightbox.setAttribute("role", "dialog");
   lightbox.setAttribute("aria-modal", "true");
-  lightbox.setAttribute("aria-label", "عارض الصور");
+  lightbox.setAttribute("aria-label", labels.viewer);
   lightbox.innerHTML =
-    '<button class="lightbox-btn lightbox-close" type="button" aria-label="إغلاق">×</button>' +
-    '<button class="lightbox-btn lightbox-prev" type="button" aria-label="السابق">‹</button>' +
-    '<button class="lightbox-btn lightbox-next" type="button" aria-label="التالي">›</button>' +
+    '<button class="lightbox-btn lightbox-close" type="button" aria-label="' + labels.close + '">×</button>' +
+    '<button class="lightbox-btn lightbox-prev" type="button" aria-label="' + labels.prev + '">‹</button>' +
+    '<button class="lightbox-btn lightbox-next" type="button" aria-label="' + labels.next + '">›</button>' +
     '<figure class="lightbox-figure"><img alt=""><figcaption class="lightbox-count"></figcaption></figure>';
   document.body.appendChild(lightbox);
 
   var lightboxImg = lightbox.querySelector("img");
   var lightboxCount = lightbox.querySelector(".lightbox-count");
+  var closeBtn = lightbox.querySelector(".lightbox-close");
+  var prevBtn = lightbox.querySelector(".lightbox-prev");
+  var nextBtn = lightbox.querySelector(".lightbox-next");
   var lastFocused = null;
   var current = 0;
 
@@ -155,13 +163,17 @@
     show(index);
     lightbox.classList.add("is-open");
     document.body.classList.add("is-locked");
-    lightbox.querySelector(".lightbox-close").focus();
+    closeBtn.focus();
   }
 
   function closeLightbox() {
     lightbox.classList.remove("is-open");
     document.body.classList.remove("is-locked");
     if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+  }
+
+  function step(delta) {
+    show(current + delta);
   }
 
   triggers.forEach(function (trigger, index) {
@@ -171,18 +183,47 @@
     });
   });
 
-  lightbox.querySelector(".lightbox-close").addEventListener("click", closeLightbox);
-  lightbox.querySelector(".lightbox-prev").addEventListener("click", function () { show(current - 1); });
-  lightbox.querySelector(".lightbox-next").addEventListener("click", function () { show(current + 1); });
+  function bindControl(button, handler) {
+    button.addEventListener("click", function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      handler();
+    });
+  }
+
+  bindControl(closeBtn, closeLightbox);
+  bindControl(prevBtn, function () { step(-1); });
+  bindControl(nextBtn, function () { step(1); });
 
   lightbox.addEventListener("click", function (event) {
     if (event.target === lightbox) closeLightbox();
   });
 
+  /* swipe left / right on phones */
+  var touchStartX = 0;
+  var touchStartY = 0;
+  var touchOnControl = false;
+
+  lightbox.addEventListener("touchstart", function (event) {
+    var touch = event.changedTouches[0];
+    touchStartX = touch.clientX;
+    touchStartY = touch.clientY;
+    touchOnControl = Boolean(event.target.closest(".lightbox-btn"));
+  }, { passive: true });
+
+  lightbox.addEventListener("touchend", function (event) {
+    if (touchOnControl || !lightbox.classList.contains("is-open")) return;
+    var touch = event.changedTouches[0];
+    var dx = touch.clientX - touchStartX;
+    var dy = touch.clientY - touchStartY;
+    if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy)) return;
+    step(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
   document.addEventListener("keydown", function (event) {
     if (!lightbox.classList.contains("is-open")) return;
     if (event.key === "Escape") closeLightbox();
-    if (event.key === "ArrowRight") show(current + 1);
-    if (event.key === "ArrowLeft") show(current - 1);
+    if (event.key === "ArrowRight") step(isRTL ? -1 : 1);
+    if (event.key === "ArrowLeft") step(isRTL ? 1 : -1);
   });
 })();

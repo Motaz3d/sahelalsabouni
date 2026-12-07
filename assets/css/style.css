@@ -373,18 +373,38 @@ code {
 .lightbox.is-open img { transform: scale(1); }
 .lightbox-count { font-size: .84rem; letter-spacing: .08em; color: rgba(255, 255, 255, .72); font-family: var(--font-latin); }
 .lightbox-btn {
-  position: absolute; display: grid; place-items: center;
+  position: absolute; z-index: 3;
+  display: grid; place-items: center;
   width: 46px; height: 46px; border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, .22);
   background: rgba(255, 255, 255, .10); color: #fff;
   cursor: pointer; font-size: 1.35rem; line-height: 1;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transition: background .2s, transform .2s, border-color .2s;
 }
 .lightbox-btn:hover { background: rgba(255, 255, 255, .22); border-color: rgba(255, 255, 255, .45); }
-.lightbox-btn:active { transform: scale(.94); }
+.lightbox-btn:active { transform: scale(.92); }
 .lightbox-close { top: clamp(.8rem, 2.5vw, 1.6rem); inset-inline-end: clamp(.8rem, 2.5vw, 1.6rem); }
-.lightbox-prev { inset-inline-start: clamp(.4rem, 2vw, 1.4rem); top: 50%; transform: translateY(-50%); }
-.lightbox-next { inset-inline-end: clamp(.4rem, 2vw, 1.4rem); top: 50%; transform: translateY(-50%); }
+.lightbox-prev { top: 50%; translate: 0 -50%; inset-inline-start: clamp(.4rem, 2vw, 1.4rem); }
+.lightbox-next { top: 50%; translate: 0 -50%; inset-inline-end: clamp(.4rem, 2vw, 1.4rem); }
+
+/* phones: the arrows sit in a thumb-friendly bar under the image */
+@media (max-width: 640px) {
+  .lightbox { padding: 3.5rem 1rem 5.5rem; }
+  .lightbox img { max-height: 62svh; }
+  .lightbox-figure { gap: .5rem; }
+  .lightbox-prev, .lightbox-next {
+    top: auto; translate: none;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    width: 54px; height: 54px; font-size: 1.75rem;
+    background: rgba(255, 255, 255, .18);
+    border-color: rgba(255, 255, 255, .34);
+  }
+  .lightbox-prev { inset-inline-start: 1rem; }
+  .lightbox-next { inset-inline-end: 1rem; }
+  .lightbox-close { width: 42px; height: 42px; }
+}
 body.is-locked { overflow: hidden; }
 
 @media print {
