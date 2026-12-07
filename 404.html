@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الصفحة غير موجودة — ساحل الصابوني</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<style>
+  .notfound {
+    min-height: 100svh; display: grid; place-items: center; text-align: center;
+    padding: 2rem; position: relative; overflow: hidden;
+  }
+  .notfound h1 { font-size: clamp(4rem, 18vw, 9rem); margin: 0; line-height: 1; letter-spacing: -.04em;
+    background: linear-gradient(120deg, var(--teal), var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .notfound p { color: var(--ink-soft); margin: .5rem 0 1.8rem; }
+  .notfound .hero-glow { inset: -10% -20% auto; height: 120%; }
+</style>
+</head>
+<body>
+  <main class="notfound">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div style="position:relative">
+      <h1>404</h1>
+      <p>هذه الصفحة غير موجودة. ربما تغيّر الرابط أو حُذفت الصفحة.</p>
+      <a class="btn btn-primary" href="/">العودة إلى الرئيسية</a>
+      <a class="btn btn-ghost" href="/en/" hreflang="en" lang="en">English</a>
+    </div>
+  </main>
+</body>
+</html>

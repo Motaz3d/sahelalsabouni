@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+
+# local archives — never published
+logs/
+
+# raw photo sources — optimized copies live in assets/img/
+web/
+
+# editor
+.vscode/
+.idea/
+*.swp
