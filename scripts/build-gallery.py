@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 PAGES = {
     "index.html": {
-        "base": "",
+        "base": "/",
         "alts": {
             "work": "عمل فني للفنان التشكيلي سهل الصابوني رقم {n}",
             "action": "نشاط للفنان سهل الصابوني رقم {n}",
