@@ -52,6 +52,23 @@
 | AAAA | `@` | `2606:50c0:8000::153` · `8001::153` · `8002::153` · `8003::153` |
 | CNAME | `www` | `Motaz3d.github.io` |
 
+## إضافة صور جديدة (معرض الأعمال)
+
+الصور الأصلية تبقى محلية في `web/Work/` و `web/Action/` (مُستثناة في `.gitignore`)،
+والمنشور هو النسخ المحسّنة في `assets/img/` فقط.
+
+```bash
+# 1) ضع صور JPEG في web/Work/ أو web/Action/  ثم:
+python3 scripts/build-images.py    # يحسّن الصور: حجم كامل 1400px + مصغّرات 700px
+python3 scripts/build-gallery.py   # يعيد بناء شبكة الصور داخل الصفحتين
+
+git add -A && git commit -m "صور جديدة" && git push
+```
+
+- `scripts/build-images.py` لا يكبّر الصور الصغيرة، ويُخرج `NN.jpg` و `NN-thumb.jpg`.
+- `scripts/build-gallery.py` يكتب الوسم بين `<!-- gallery:work:start -->` و `<!-- gallery:work:end -->` (وكذلك `action`).
+- المعرض يستخدم أعمدة CSS (masonry) مع عارض صور يدعم لوحة المفاتيح (`Esc`، `→`، `←`).
+
 ## تشغيل محلي
 
 ```bash
