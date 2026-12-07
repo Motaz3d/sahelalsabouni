@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Generate the photo gallery markup and inject it into the HTML pages.
 
-Scans assets/img/<group>/ for full-size images (any *.jpg that is not a
-*-thumb.jpg), reads the matching thumbnail dimensions, and rewrites the block
+Scans assets/img/<group>/ for full-size WebP images (any *.webp that is not a
+*-thumb.webp), reads the matching thumbnail dimensions, and rewrites the block
 between the markers:
 
     <!-- gallery:<group>:start -->
@@ -10,7 +10,7 @@ between the markers:
 
 in every page listed in PAGES. Re-run it whenever photos are added or removed:
 
-    python3 scripts/build-images.py   # 1. optimize new photos
+    python3 scripts/build-images.py   # 1. optimize new photos to WebP
     python3 scripts/build-gallery.py  # 2. rebuild the gallery markup
 """
 import subprocess
@@ -22,15 +22,15 @@ PAGES = {
     "index.html": {
         "base": "",
         "alts": {
-            "work": "صورة من الأعمال رقم {n}",
-            "action": "لقطة من العمل رقم {n}",
+            "work": "عمل فني للفنان ساحل الصابوني رقم {n}",
+            "action": "نشاط للفنان ساحل الصابوني رقم {n}",
         },
     },
     "en/index.html": {
         "base": "/",
         "alts": {
-            "work": "Work photo number {n}",
-            "action": "On-site photo number {n}",
+            "work": "Artwork by Sahel Alsabouni number {n}",
+            "action": "Activity photo of Sahel Alsabouni number {n}",
         },
     },
 }
@@ -56,12 +56,12 @@ def dimensions(path: Path) -> tuple[int, int]:
 def figures(group: str, base: str, alt_template: str) -> str:
     folder = ROOT / "assets" / "img" / group
     full_images = sorted(
-        (p for p in folder.glob("*.jpg") if not p.name.endswith("-thumb.jpg")),
+        (p for p in folder.glob("*.webp") if not p.name.endswith("-thumb.webp")),
         key=lambda p: p.name,
     )
     lines = []
     for index, full in enumerate(full_images, start=1):
-        thumb = full.with_name(full.stem + "-thumb.jpg")
+        thumb = full.with_name(full.stem + "-thumb.webp")
         if not thumb.exists():
             thumb = full
         width, height = dimensions(thumb)

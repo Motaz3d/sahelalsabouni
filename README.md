@@ -52,22 +52,33 @@
 | AAAA | `@` | `2606:50c0:8000::153` · `8001::153` · `8002::153` · `8003::153` |
 | CNAME | `www` | `Motaz3d.github.io` |
 
-## إضافة صور جديدة (معرض الأعمال)
+## إضافة صور جديدة (الأعمال والنشاطات)
 
-الصور الأصلية تبقى محلية في `web/Work/` و `web/Action/` (مُستثناة في `.gitignore`)،
-والمنشور هو النسخ المحسّنة في `assets/img/` فقط.
+الصور الأصلية تبقى محلية في `web/Work/` (الأعمال) و `web/Action/` (النشاطات) — مُستثناة في `.gitignore`،
+والمنشور هو نسخ **WebP** محسّنة في `assets/img/` فقط (بدون بيانات EXIF/GPS).
 
 ```bash
+# مرة واحدة فقط: أداة تحويل WebP
+brew install webp
+
 # 1) ضع صور JPEG في web/Work/ أو web/Action/  ثم:
-python3 scripts/build-images.py    # يحسّن الصور: حجم كامل 1400px + مصغّرات 700px
+python3 scripts/build-images.py    # يحوّل إلى WebP: كامل 1400px + مصغّر 700px
 python3 scripts/build-gallery.py   # يعيد بناء شبكة الصور داخل الصفحتين
 
 git add -A && git commit -m "صور جديدة" && git push
 ```
 
-- `scripts/build-images.py` لا يكبّر الصور الصغيرة، ويُخرج `NN.jpg` و `NN-thumb.jpg`.
+- `scripts/build-images.py` لا يكبّر الصور الصغيرة، ويُخرج `NN.webp` و `NN-thumb.webp`، ويحذف المخرجات القديمة للمجموعة.
 - `scripts/build-gallery.py` يكتب الوسم بين `<!-- gallery:work:start -->` و `<!-- gallery:work:end -->` (وكذلك `action`).
 - المعرض يستخدم أعمدة CSS (masonry) مع عارض صور يدعم لوحة المفاتيح (`Esc`، `→`، `←`).
+
+## ترتيب الصفحة
+
+1. **الواجهة** — الاسم والمسمّى.
+2. **الأعمال** (`#work`) — صور `web/Work`.
+3. **النشاطات** (`#action`) — صور `web/Action`.
+4. **نبذة عن الفنان** (`#about`).
+5. **تواصل** (`#contact`) — البريد: `sahelalsabouni@gmail.com`.
 
 ## تشغيل محلي
 
