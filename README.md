@@ -5,10 +5,11 @@
 ## كيف يعمل النشر
 
 ```
-تعديل محلي  →  git push إلى main  →  GitHub Actions  →  https://sahelalsabouni.com
+تعديل محلي  →  git push إلى main  →  GitHub Pages يبني من الجذر  →  https://sahelalsabouni.com
 ```
 
-سير العمل: `.github/workflows/deploy.yml` (رفع المستودع كاملًا كـ artifact إلى Pages).
+GitHub Pages ينشر مباشرة من الفرع `main` والمجلد الجذري (`/`) — لا يوجد سير عمل Actions.
+ملف `.nojekyll` يمنع معالجة Jekyll ويُنشر كل شيء كما هو.
 
 ## بنية المشروع
 
@@ -40,9 +41,9 @@
 
 ## إعدادات GitHub Pages (مرة واحدة)
 
-- **Settings → Pages → Source:** GitHub Actions
+- **Settings → Pages → Source:** `Deploy from a branch` → Branch: `main` · Folder: `/ (root)`
 - **Custom domain:** `sahelalsabouni.com`
-- **Enforce HTTPS:** يُفعّل بعد إصدار الشهادة
+- **Enforce HTTPS:** مُفعّل
 
 ## DNS (Regery)
 
