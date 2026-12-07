@@ -22,15 +22,15 @@ PAGES = {
     "index.html": {
         "base": "/",
         "alts": {
-            "work": "عمل فني للفنان التشكيلي سهل الصابوني رقم {n}",
-            "action": "نشاط للفنان سهل الصابوني رقم {n}",
-        },
-    },
-    "en/index.html": {
-        "base": "/",
-        "alts": {
             "work": "Artwork by visual artist Sahel Alsabouni number {n}",
             "action": "Activity photo of Sahel Alsabouni number {n}",
+        },
+    },
+    "ar/index.html": {
+        "base": "/",
+        "alts": {
+            "work": "عمل فني للفنان التشكيلي سهل الصابوني رقم {n}",
+            "action": "نشاط للفنان سهل الصابوني رقم {n}",
         },
     },
 }
